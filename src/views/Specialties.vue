@@ -24,7 +24,9 @@ const deleting = ref(false);
 const modalLoading = ref(false);
 const selectedId = ref(0);
 const list = ref([]);
-const selected = computed(() => list.value.find((e) => e.Id == selectedId.value));
+const selected = computed(() =>
+  list.value.find((e) => e.Id == selectedId.value),
+);
 const name = ref("");
 const mode = ref("Create");
 const formShow = ref(false);
@@ -92,7 +94,8 @@ const destroy = () => {
 
 onMounted(() => {
   loading.value = true;
-  if (!settings.permissions.Specialties.View) return router.push({ name: "Home" });
+  if (!settings.permissions.Specialties.View)
+    return router.push({ name: "Home" });
   fetchNui("Specialties")
     .then((res) => {
       if (res) list.value = res;
@@ -109,12 +112,18 @@ onMounted(() => {
       description="Veja todas as especialidades criadas na organização, suas funções e os membros que possuem cada uma delas."
     >
       <template v-if="settings.permissions.Specialties.Create" #append>
-        <ButtonNew text="Nova especialidade" @click="openForm(true, 'Create')" />
+        <ButtonNew
+          text="Nova especialidade"
+          @click="openForm(true, 'Create')"
+        />
       </template>
     </PageTitle>
     <div class="flex-1 flex flex-col overflow-hidden">
       <Loading v-if="loading" text="Buscando especialidades no sistema..." />
-      <Empty v-else-if="list.length <= 0" text="Nenhuma especialidade cadastrada." />
+      <Empty
+        v-else-if="list.length <= 0"
+        text="Nenhuma especialidade cadastrada."
+      />
       <template v-else>
         <div class="flex items-center w-full text-white/50">
           <div class="p-3 text-left flex-1">Nome</div>
@@ -204,11 +213,17 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="deleting"
     >
-      <div v-if="selected" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selected"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja excluir a especialidade
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selected.Name }}</strong
           >?
         </p>

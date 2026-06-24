@@ -13,7 +13,9 @@ const loading = ref(true);
 const members = ref([]);
 const sortedMembers = computed(() =>
   [...members.value].sort((a, b) =>
-    typeof a.Hours === "number" && typeof b.Hours === "number" ? b.Hours - a.Hours : 0,
+    typeof a.Hours === "number" && typeof b.Hours === "number"
+      ? b.Hours - a.Hours
+      : 0,
   ),
 );
 
@@ -102,7 +104,9 @@ onMounted(() => {
               <template v-if="member.Specialties.length <= 0">-</template>
               <template v-else>
                 <div
-                  v-for="(specialty, i) in [...member.Specialties].sort((a, b) => a.localeCompare(b))"
+                  v-for="(specialty, i) in [...member.Specialties].sort(
+                    (a, b) => a.localeCompare(b),
+                  )"
                   :key="`specialty-${i}`"
                   class="bg-white/10 text-white/75 rounded-full whitespace-nowrap px-2 text-xs py-0.5"
                 >

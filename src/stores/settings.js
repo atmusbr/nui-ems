@@ -15,7 +15,12 @@ const applyTemplate = (template, data, asNumber = false) => {
 };
 
 /** Transforma uma lista (ou item único) em `{ Value, Label }` via templates. */
-const formatSelectable = (items, valueTemplate, labelTemplate, asList = false) => {
+const formatSelectable = (
+  items,
+  valueTemplate,
+  labelTemplate,
+  asList = false,
+) => {
   if (asList) {
     const out = [];
     for (const item of items)

@@ -56,7 +56,8 @@ const filtered = computed(() =>
         member.Specialties.some((s) => s === selectedSpecialty.value?.Name);
       const matchesHierarchy =
         !filterHierarchy.value ||
-        settings.groupData.Hierarchy[member.Hierarchy - 1] === filterHierarchy.value;
+        settings.groupData.Hierarchy[member.Hierarchy - 1] ===
+          filterHierarchy.value;
       return matchesSearch && matchesSpecialty && matchesHierarchy;
     })
     .sort((a, b) => a.Hierarchy - b.Hierarchy || a.Passport - b.Passport),
@@ -86,8 +87,8 @@ const openInvite = (show) => {
 const invite = () => {
   if (invitePassport.value) {
     inviting.value = true;
-    fetchNui("Invite", { Passport: parseInt(invitePassport.value) }).finally(() =>
-      openInvite(false),
+    fetchNui("Invite", { Passport: parseInt(invitePassport.value) }).finally(
+      () => openInvite(false),
     );
   }
 };
@@ -105,7 +106,9 @@ const dismiss = () => {
   fetchNui("Dismiss", { Passport: selectedPassport.value })
     .then((res) => {
       if (!res) return;
-      const i = members.value.findIndex((e) => e.Passport == selectedPassport.value);
+      const i = members.value.findIndex(
+        (e) => e.Passport == selectedPassport.value,
+      );
       if (i > -1) members.value.splice(i, 1);
     })
     .finally(() => openDismiss(false));
@@ -190,7 +193,11 @@ onMounted(() => {
                 <Container
                   :class="[
                     'w-52 flex items-center transition py-2 px-4',
-                    isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                    isOpen
+                      ? theme.grayscale
+                        ? '!ring-white'
+                        : '!ring-main'
+                      : '',
                   ]"
                 >
                   <p class="flex-1 truncate">
@@ -250,16 +257,24 @@ onMounted(() => {
             </Dropdown>
           </div>
           <div class="flex items-center gap-2">
-            <p class="text-white/50 text-sm whitespace-nowrap">Filtrar cargos:</p>
+            <p class="text-white/50 text-sm whitespace-nowrap"
+              >Filtrar cargos:</p
+            >
             <Dropdown>
               <template #trigger="{ isOpen }">
                 <Container
                   :class="[
                     'w-52 flex items-center transition py-2 px-4',
-                    isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                    isOpen
+                      ? theme.grayscale
+                        ? '!ring-white'
+                        : '!ring-main'
+                      : '',
                   ]"
                 >
-                  <p class="flex-1 truncate">{{ filterHierarchy || "Todos" }}</p>
+                  <p class="flex-1 truncate">{{
+                    filterHierarchy || "Todos"
+                  }}</p>
                   <ChevronDown class="text-white/50 size-4 min-w-4" />
                 </Container>
               </template>
@@ -288,7 +303,8 @@ onMounted(() => {
                     Todos
                   </button>
                   <button
-                    v-for="(hierarchy, index) in settings.groupData?.Hierarchy || []"
+                    v-for="(hierarchy, index) in settings.groupData
+                      ?.Hierarchy || []"
                     :key="`hierarchy-${index}`"
                     :class="[
                       'relative z-10 w-full text-left rounded py-1.5 px-3 cursor-pointer ring-1 truncate transition',
@@ -342,7 +358,9 @@ onMounted(() => {
               <template v-if="member.Specialties.length <= 0">-</template>
               <template v-else>
                 <div
-                  v-for="(specialty, i) in [...member.Specialties].sort((a, b) => a.localeCompare(b))"
+                  v-for="(specialty, i) in [...member.Specialties].sort(
+                    (a, b) => a.localeCompare(b),
+                  )"
                   :key="`specialty-${i}`"
                   class="bg-white/10 text-white/75 rounded-full whitespace-nowrap px-2 text-xs py-0.5"
                 >
@@ -353,7 +371,9 @@ onMounted(() => {
             <div class="p-3 text-center w-[20%] min-w-[20%] truncate">
               {{ settings.groupData?.Hierarchy?.[member.Hierarchy - 1] }}
             </div>
-            <div class="p-3 text-center w-[20%] min-w-[20%] truncate text-white/75">
+            <div
+              class="p-3 text-center w-[20%] min-w-[20%] truncate text-white/75"
+            >
               {{ member.Status }}
             </div>
             <div
@@ -428,7 +448,10 @@ onMounted(() => {
         <p class="text-white/50">
           Você tem certeza que deseja demitir
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selectedMember.Name }}</strong
           >?
         </p>

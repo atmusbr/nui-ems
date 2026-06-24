@@ -62,7 +62,9 @@ const statusKey = (status, date) => {
 const filtered = computed(() => {
   let list = consultations.value;
   if (filterStatus.value)
-    list = list.filter((e) => statusKey(e.Status, e.Date) === filterStatus.value);
+    list = list.filter(
+      (e) => statusKey(e.Status, e.Date) === filterStatus.value,
+    );
   if (search.value.trim()) {
     const q = search.value.toLowerCase().trim();
     list = list.filter((e) => {
@@ -154,7 +156,9 @@ const destroy = () => {
     fetchNui("DestroyConsultation", { Id: selectedId.value })
       .then((res) => {
         if (!res) return;
-        const i = consultations.value.findIndex((e) => e.Id == selectedId.value);
+        const i = consultations.value.findIndex(
+          (e) => e.Id == selectedId.value,
+        );
         if (i > -1) consultations.value.splice(i, 1);
       })
       .finally(() => openDelete(false));
@@ -207,13 +211,19 @@ onMounted(() => {
             />
           </div>
           <div class="flex items-center gap-2">
-            <p class="text-white/50 text-sm whitespace-nowrap">Filtrar status:</p>
+            <p class="text-white/50 text-sm whitespace-nowrap"
+              >Filtrar status:</p
+            >
             <Dropdown>
               <template #trigger="{ isOpen }">
                 <Container
                   :class="[
                     'w-52 flex items-center transition py-2 px-4',
-                    isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                    isOpen
+                      ? theme.grayscale
+                        ? '!ring-white'
+                        : '!ring-main'
+                      : '',
                   ]"
                 >
                   <p class="flex-1 truncate">
@@ -280,7 +290,10 @@ onMounted(() => {
           <div class="p-3 text-center w-[16%] min-w-[16%]">Data</div>
           <div class="p-3 text-center w-[15%] min-w-[15%]">Ações</div>
         </div>
-        <Empty v-if="filtered.length <= 0" text="Nenhuma consulta encontrada." />
+        <Empty
+          v-if="filtered.length <= 0"
+          text="Nenhuma consulta encontrada."
+        />
         <div
           v-else
           class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide"
@@ -345,17 +358,27 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="deleting"
     >
-      <div v-if="selected" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selected"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja excluir a consulta
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selected.Reason }}</strong
           >
           do paciente
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
-            >#{{ selected.Patient.Passport }} - {{ selected.Patient.Name }}</strong
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+            >#{{ selected.Patient.Passport }} -
+            {{ selected.Patient.Name }}</strong
           >?
         </p>
       </div>

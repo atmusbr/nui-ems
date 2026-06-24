@@ -26,12 +26,16 @@ const modalLoading = ref(false);
 const mode = ref("Create");
 const selectedId = ref(0);
 const list = ref([]);
-const selected = computed(() => list.value.find((e) => e.Id == selectedId.value));
+const selected = computed(() =>
+  list.value.find((e) => e.Id == selectedId.value),
+);
 const title = ref("");
 const description = ref("");
 const titleInputRef = ref(null);
 const formShow = ref(false);
-const sortedList = computed(() => [...list.value].sort((a, b) => b.Date - a.Date));
+const sortedList = computed(() =>
+  [...list.value].sort((a, b) => b.Date - a.Date),
+);
 
 const openForm = (show, formMode, id) => {
   if (show && formMode) {
@@ -219,7 +223,9 @@ onMounted(() => {
       </div>
     </Dialog>
     <Dialog
-      :show="!(!deleteShow || !selected) && settings.permissions.Announcements.Delete"
+      :show="
+        !(!deleteShow || !selected) && settings.permissions.Announcements.Delete
+      "
       @close="openDelete(false)"
       @confirm="destroy"
       title="Excluir aviso"
@@ -231,7 +237,10 @@ onMounted(() => {
         <p class="text-white/50">
           Você tem certeza que deseja excluir o aviso
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selected.Title }}</strong
           >?
         </p>

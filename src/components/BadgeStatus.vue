@@ -46,12 +46,7 @@ const label = computed(() => {
 </script>
 
 <template>
-  <div
-    :class="[
-      'rounded-full whitespace-nowrap px-2 text-xs py-0.5',
-      classes,
-    ]"
-  >
+  <div :class="['rounded-full whitespace-nowrap px-2 text-xs py-0.5', classes]">
     {{ label }}
   </div>
 </template>

@@ -31,12 +31,16 @@ const selected = computed(() =>
   members.value.find((e) => e.Passport == selectedPassport.value),
 );
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 
 const assign = () => {
   if (loading.value || assigning.value) return;
-  if (!validateFields([{ label: "Membro", value: selectedMember.value }]) && selectedMember.value) {
+  if (
+    !validateFields([{ label: "Membro", value: selectedMember.value }]) &&
+    selectedMember.value
+  ) {
     assigning.value = true;
     fetchNui("AssignSpecialty", { Id: id, Passport: selectedMember.value })
       .then((res) => {
@@ -63,7 +67,9 @@ const remove = () => {
   fetchNui("RemoveSpecialty", { Id: id, Passport: selectedPassport.value })
     .then((res) => {
       if (!res) return;
-      const i = members.value.findIndex((e) => e.Passport == selectedPassport.value);
+      const i = members.value.findIndex(
+        (e) => e.Passport == selectedPassport.value,
+      );
       if (i > -1) members.value.splice(i, 1);
     })
     .finally(() => openRemove(false));
@@ -109,7 +115,9 @@ onMounted(() => {
         <Spinner v-if="assigning" class="w-4 h-4 min-w-4" />
       </Button>
     </div>
-    <div class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide">
+    <div
+      class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide"
+    >
       <h2 class="font-semibold text-xl">Membros com a especialidade</h2>
       <Loading v-if="loading" text="Carregando membros..." />
       <Empty
@@ -157,11 +165,17 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="removing"
     >
-      <div v-if="selected" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selected"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja remover a especialidade do membro
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selected.Name }}</strong
           >?
         </p>

@@ -38,7 +38,9 @@ const statusLabels = {
 const filterStatus = ref(null);
 const exams = ref([]);
 
-const selected = computed(() => exams.value.find((e) => e.Id == selectedId.value));
+const selected = computed(() =>
+  exams.value.find((e) => e.Id == selectedId.value),
+);
 
 const statusKey = (status, date) => {
   if ("realized" === status) return "realized";
@@ -60,7 +62,9 @@ const statusKey = (status, date) => {
 const filtered = computed(() => {
   let list = exams.value;
   if (filterStatus.value)
-    list = list.filter((e) => statusKey(e.Status, e.Date) === filterStatus.value);
+    list = list.filter(
+      (e) => statusKey(e.Status, e.Date) === filterStatus.value,
+    );
   if (search.value.trim()) {
     const q = search.value.toLowerCase().trim();
     list = list.filter((e) => {
@@ -201,13 +205,19 @@ onMounted(() => {
             />
           </div>
           <div class="flex items-center gap-2">
-            <p class="text-white/50 text-sm whitespace-nowrap">Filtrar status:</p>
+            <p class="text-white/50 text-sm whitespace-nowrap"
+              >Filtrar status:</p
+            >
             <Dropdown>
               <template #trigger="{ isOpen }">
                 <Container
                   :class="[
                     'w-52 flex items-center transition py-2 px-4',
-                    isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                    isOpen
+                      ? theme.grayscale
+                        ? '!ring-white'
+                        : '!ring-main'
+                      : '',
                   ]"
                 >
                   <p class="flex-1 truncate">
@@ -339,17 +349,27 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="deleting"
     >
-      <div v-if="selected" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selected"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja excluir o exame
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selected.Name }}</strong
           >
           do paciente
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
-            >#{{ selected.Patient.Passport }} - {{ selected.Patient.Name }}</strong
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+            >#{{ selected.Patient.Passport }} -
+            {{ selected.Patient.Name }}</strong
           >?
         </p>
       </div>

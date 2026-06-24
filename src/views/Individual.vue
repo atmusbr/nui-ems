@@ -29,7 +29,8 @@ const tab = ref("consultations");
 const consultations = ref([]);
 const exams = ref([]);
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 const lastFetch = ref({ consultations: null, exams: null });
 
@@ -48,7 +49,9 @@ const extendPlan = () => {
 };
 
 const changeAvatar = () => {
-  fetchNui("Avatar", { Passport: id }).finally(() => (settings.display = false));
+  fetchNui("Avatar", { Passport: id }).finally(
+    () => (settings.display = false),
+  );
 };
 
 const sortedItems = computed(() =>
@@ -58,7 +61,9 @@ const sortedItems = computed(() =>
 );
 
 const hasMedicPlan = computed(
-  () => !(!user.value || !user.value.MedicPlan) && user.value.MedicPlan >= Date.now() / 1000,
+  () =>
+    !(!user.value || !user.value.MedicPlan) &&
+    user.value.MedicPlan >= Date.now() / 1000,
 );
 
 const statusLabel = (status, date) => {
@@ -121,7 +126,10 @@ onMounted(() => {
       if (res) user.value = res;
     })
     .finally(() => (loading.value = false));
-  if (settings.permissions.Consultations.View || settings.permissions.Exams.View)
+  if (
+    settings.permissions.Consultations.View ||
+    settings.permissions.Exams.View
+  )
     settings.permissions.Consultations.View
       ? fetchConsultations()
       : (tab.value = "exams");
@@ -178,7 +186,9 @@ onMounted(() => {
                 <ActionButton
                   v-if="settings.permissions.MedicPlan"
                   :tooltip="
-                    hasMedicPlan ? 'Estender plano médico' : 'Adicionar plano médico'
+                    hasMedicPlan
+                      ? 'Estender plano médico'
+                      : 'Adicionar plano médico'
                   "
                   type="primary"
                   :icon="MedicPlan"
@@ -242,7 +252,9 @@ onMounted(() => {
               "
             />
             <Empty
-              v-else-if="('consultations' === tab ? consultations : exams).length <= 0"
+              v-else-if="
+                ('consultations' === tab ? consultations : exams).length <= 0
+              "
               text="Nenhum registro encontrado."
             />
             <template v-else>
@@ -307,12 +319,18 @@ onMounted(() => {
         <p class="text-white/50">
           Você tem certeza que deseja
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ hasMedicPlan ? "estender" : "adicionar" }}</strong
           >
           plano médico para
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ user.Name }}</strong
           >?
         </p>

@@ -26,7 +26,8 @@ const date = ref(new Date());
 const status = ref("");
 const description = ref("");
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 
 const submit = () => {
@@ -55,8 +56,10 @@ const submit = () => {
 };
 
 watch(status, (value) => {
-  if (value === "appointment" && date.value < new Date()) date.value = new Date();
-  if (value !== "appointment" && date.value > new Date()) date.value = new Date();
+  if (value === "appointment" && date.value < new Date())
+    date.value = new Date();
+  if (value !== "appointment" && date.value > new Date())
+    date.value = new Date();
 });
 
 onMounted(async () => {

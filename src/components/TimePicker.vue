@@ -157,11 +157,15 @@ watch(isOpen, async (value) => {
       ]"
       @click="toggle"
     >
-      <label class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none">{{
-        label
-      }}</label>
+      <label
+        class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none"
+        >{{ label }}</label
+      >
       <div
-        :class="['w-full pr-10 rounded truncate', { 'text-white/50': !displayValue }]"
+        :class="[
+          'w-full pr-10 rounded truncate',
+          { 'text-white/50': !displayValue },
+        ]"
       >
         {{ displayValue || placeholder }}
       </div>

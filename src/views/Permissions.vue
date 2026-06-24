@@ -30,67 +30,192 @@ const categories = ref([
     label: "Consultas",
     icon: markRaw(Stethoscope),
     items: [
-      { name: "Consultations.View", label: "Ver consultas", description: "Permite ver a lista de consultas", enabled: false },
-      { name: "Consultations.Create", label: "Criar consultas", description: "Permite criar novas consultas", enabled: false },
-      { name: "Consultations.Edit", label: "Editar consultas", description: "Permite editar consultas existentes", enabled: false },
-      { name: "Consultations.Delete", label: "Excluir consultas", description: "Permite excluir consultas", enabled: false },
+      {
+        name: "Consultations.View",
+        label: "Ver consultas",
+        description: "Permite ver a lista de consultas",
+        enabled: false,
+      },
+      {
+        name: "Consultations.Create",
+        label: "Criar consultas",
+        description: "Permite criar novas consultas",
+        enabled: false,
+      },
+      {
+        name: "Consultations.Edit",
+        label: "Editar consultas",
+        description: "Permite editar consultas existentes",
+        enabled: false,
+      },
+      {
+        name: "Consultations.Delete",
+        label: "Excluir consultas",
+        description: "Permite excluir consultas",
+        enabled: false,
+      },
     ],
   },
   {
     label: "Exames",
     icon: markRaw(Exam),
     items: [
-      { name: "Exams.View", label: "Ver exames", description: "Permite ver a lista de exames", enabled: false },
-      { name: "Exams.Create", label: "Criar exames", description: "Permite criar novos exames", enabled: false },
-      { name: "Exams.Edit", label: "Editar exames", description: "Permite editar exames existentes", enabled: false },
-      { name: "Exams.Delete", label: "Excluir exames", description: "Permite excluir exames", enabled: false },
+      {
+        name: "Exams.View",
+        label: "Ver exames",
+        description: "Permite ver a lista de exames",
+        enabled: false,
+      },
+      {
+        name: "Exams.Create",
+        label: "Criar exames",
+        description: "Permite criar novos exames",
+        enabled: false,
+      },
+      {
+        name: "Exams.Edit",
+        label: "Editar exames",
+        description: "Permite editar exames existentes",
+        enabled: false,
+      },
+      {
+        name: "Exams.Delete",
+        label: "Excluir exames",
+        description: "Permite excluir exames",
+        enabled: false,
+      },
     ],
   },
   {
     label: "Plano Médico",
     icon: markRaw(MedicPlan),
     items: [
-      { name: "MedicPlan", label: "Estender plano médico", description: "Permite estender o plano médico", enabled: false },
+      {
+        name: "MedicPlan",
+        label: "Estender plano médico",
+        description: "Permite estender o plano médico",
+        enabled: false,
+      },
     ],
   },
   {
     label: "Avisos",
     icon: markRaw(Announcement),
     items: [
-      { name: "Announcements.Create", label: "Criar avisos", description: "Permite criar novos avisos", enabled: false },
-      { name: "Announcements.Edit", label: "Editar avisos", description: "Permite editar avisos existentes", enabled: false },
-      { name: "Announcements.Delete", label: "Excluir avisos", description: "Permite excluir avisos", enabled: false },
+      {
+        name: "Announcements.Create",
+        label: "Criar avisos",
+        description: "Permite criar novos avisos",
+        enabled: false,
+      },
+      {
+        name: "Announcements.Edit",
+        label: "Editar avisos",
+        description: "Permite editar avisos existentes",
+        enabled: false,
+      },
+      {
+        name: "Announcements.Delete",
+        label: "Excluir avisos",
+        description: "Permite excluir avisos",
+        enabled: false,
+      },
     ],
   },
   {
     label: "Banco",
     icon: markRaw(Cash),
     items: [
-      { name: "Bank.View", label: "Ver saldo", description: "Permite ver o saldo atual", enabled: false },
-      { name: "Bank.Deposit", label: "Adicionar fundos", description: "Permite adicionar fundos", enabled: false },
-      { name: "Bank.Withdraw", label: "Retirar fundos", description: "Permite retirar fundos", enabled: false },
-      { name: "Bank.Transfer", label: "Transferir fundos", description: "Permite transferir fundos para outras pessoas", enabled: false },
+      {
+        name: "Bank.View",
+        label: "Ver saldo",
+        description: "Permite ver o saldo atual",
+        enabled: false,
+      },
+      {
+        name: "Bank.Deposit",
+        label: "Adicionar fundos",
+        description: "Permite adicionar fundos",
+        enabled: false,
+      },
+      {
+        name: "Bank.Withdraw",
+        label: "Retirar fundos",
+        description: "Permite retirar fundos",
+        enabled: false,
+      },
+      {
+        name: "Bank.Transfer",
+        label: "Transferir fundos",
+        description: "Permite transferir fundos para outras pessoas",
+        enabled: false,
+      },
     ],
   },
   {
     label: "Especialidades",
     icon: markRaw(Specialty),
     items: [
-      { name: "Specialties.View", label: "Ver especialidades", description: "Permite ver a lista de especialidades", enabled: false },
-      { name: "Specialties.Create", label: "Adicionar especialidades", description: "Permite adicionar novas especialidades", enabled: false },
-      { name: "Specialties.Assign", label: "Atribuir/Remover especialidades", description: "Permite atribuir/remover especialidades a membros", enabled: false },
-      { name: "Specialties.Edit", label: "Editar especialidades", description: "Permite editar especialidades existentes", enabled: false },
-      { name: "Specialties.Delete", label: "Excluir especialidades", description: "Permite excluir especialidades", enabled: false },
+      {
+        name: "Specialties.View",
+        label: "Ver especialidades",
+        description: "Permite ver a lista de especialidades",
+        enabled: false,
+      },
+      {
+        name: "Specialties.Create",
+        label: "Adicionar especialidades",
+        description: "Permite adicionar novas especialidades",
+        enabled: false,
+      },
+      {
+        name: "Specialties.Assign",
+        label: "Atribuir/Remover especialidades",
+        description: "Permite atribuir/remover especialidades a membros",
+        enabled: false,
+      },
+      {
+        name: "Specialties.Edit",
+        label: "Editar especialidades",
+        description: "Permite editar especialidades existentes",
+        enabled: false,
+      },
+      {
+        name: "Specialties.Delete",
+        label: "Excluir especialidades",
+        description: "Permite excluir especialidades",
+        enabled: false,
+      },
     ],
   },
   {
     label: "Membros",
     icon: markRaw(Users),
     items: [
-      { name: "Management.View", label: "Ver membros", description: "Permite ver a lista de membros", enabled: false },
-      { name: "Management.Create", label: "Adicionar membros", description: "Permite adicionar novos membros", enabled: false },
-      { name: "Management.Edit", label: "Trocar membro de cargo", description: "Permite trocar o cargo de um membro", enabled: false },
-      { name: "Management.Dismiss", label: "Demitir membros", description: "Permite demitir membros", enabled: false },
+      {
+        name: "Management.View",
+        label: "Ver membros",
+        description: "Permite ver a lista de membros",
+        enabled: false,
+      },
+      {
+        name: "Management.Create",
+        label: "Adicionar membros",
+        description: "Permite adicionar novos membros",
+        enabled: false,
+      },
+      {
+        name: "Management.Edit",
+        label: "Trocar membro de cargo",
+        description: "Permite trocar o cargo de um membro",
+        enabled: false,
+      },
+      {
+        name: "Management.Dismiss",
+        label: "Demitir membros",
+        description: "Permite demitir membros",
+        enabled: false,
+      },
     ],
   },
 ]);
@@ -113,7 +238,10 @@ watch(selectedRole, (role) => {
           }
           const branch = data[parent];
           item.enabled =
-            (branch && typeof branch === "object" && child in branch && branch[child]) ||
+            (branch &&
+              typeof branch === "object" &&
+              child in branch &&
+              branch[child]) ||
             false;
         } else item.enabled = false;
       } else item.enabled = false;
@@ -122,7 +250,10 @@ watch(selectedRole, (role) => {
 });
 
 const toggle = (categoryIndex, itemIndex) => {
-  if (categories.value[categoryIndex] && categories.value[categoryIndex].items[itemIndex]) {
+  if (
+    categories.value[categoryIndex] &&
+    categories.value[categoryIndex].items[itemIndex]
+  ) {
     const enabled = !categories.value[categoryIndex].items[itemIndex].enabled;
     categories.value[categoryIndex].items[itemIndex].enabled = enabled;
     const parts =
@@ -151,16 +282,39 @@ const save = () => {
       out[role] = permissionsData.value[role]
         ? permissionsData.value[role]
         : {
-            Consultations: { View: false, Create: false, Edit: false, Delete: false },
+            Consultations: {
+              View: false,
+              Create: false,
+              Edit: false,
+              Delete: false,
+            },
             Exams: { View: false, Create: false, Edit: false, Delete: false },
             MedicPlan: false,
             Announcements: { Create: false, Edit: false, Delete: false },
-            Bank: { View: false, Deposit: false, Withdraw: false, Transfer: false },
-            Specialties: { View: false, Create: false, Assign: false, Edit: false, Delete: false },
-            Management: { View: false, Create: false, Edit: false, Dismiss: false },
+            Bank: {
+              View: false,
+              Deposit: false,
+              Withdraw: false,
+              Transfer: false,
+            },
+            Specialties: {
+              View: false,
+              Create: false,
+              Assign: false,
+              Edit: false,
+              Delete: false,
+            },
+            Management: {
+              View: false,
+              Create: false,
+              Edit: false,
+              Dismiss: false,
+            },
           };
     });
-  fetchNui("SavePermissions", { Permissions: out }).finally(() => (saving.value = false));
+  fetchNui("SavePermissions", { Permissions: out }).finally(
+    () => (saving.value = false),
+  );
 };
 
 onMounted(() => {

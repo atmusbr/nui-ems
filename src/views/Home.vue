@@ -15,8 +15,12 @@ const loading = ref(true);
 const users = ref([]);
 const consultations = ref([]);
 const exams = ref([]);
-const sortedConsultations = computed(() => [...consultations.value].sort((a, b) => b.Date - a.Date));
-const sortedExams = computed(() => [...exams.value].sort((a, b) => b.Date - a.Date));
+const sortedConsultations = computed(() =>
+  [...consultations.value].sort((a, b) => b.Date - a.Date),
+);
+const sortedExams = computed(() =>
+  [...exams.value].sort((a, b) => b.Date - a.Date),
+);
 
 onMounted(() => {
   loading.value = true;
@@ -54,7 +58,9 @@ onMounted(() => {
           <h2 class="font-semibold text-xl">Médicos em serviço</h2>
           <p>{{ users.length }}</p>
         </div>
-        <div class="flex-1 space-y-2 overflow-hidden overflow-y-auto scrollbar-hide">
+        <div
+          class="flex-1 space-y-2 overflow-hidden overflow-y-auto scrollbar-hide"
+        >
           <Container
             v-for="user in users"
             :key="user.Passport"
@@ -111,7 +117,10 @@ onMounted(() => {
                 <div
                   class="p-3 text-center w-[15%] min-w-[15%] truncate flex items-center justify-center gap-1.5"
                 >
-                  <BadgeStatus :date="item.Date" :key="`consultation-status-${index}`" />
+                  <BadgeStatus
+                    :date="item.Date"
+                    :key="`consultation-status-${index}`"
+                  />
                 </div>
               </div>
             </div>
@@ -152,7 +161,11 @@ onMounted(() => {
                 <div
                   class="p-3 text-center w-[15%] min-w-[15%] truncate flex items-center justify-center gap-1.5"
                 >
-                  <BadgeStatus :date="item.Date" male :key="`exam-status-${index}`" />
+                  <BadgeStatus
+                    :date="item.Date"
+                    male
+                    :key="`exam-status-${index}`"
+                  />
                 </div>
               </div>
             </div>

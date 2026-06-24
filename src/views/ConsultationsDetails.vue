@@ -23,7 +23,8 @@ const consultation = ref({
   Description: "",
 });
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 const passport = parseInt(
   (Array.isArray(route.params.passport)
@@ -79,10 +80,18 @@ onMounted(() => {
       <Loading v-if="loading" text="Buscando os dados da consulta..." />
       <template v-else>
         <div class="w-full grid grid-cols-2 gap-6">
-          <InputText label="Médico" :value="consultation.Doctor.Name" truncate />
+          <InputText
+            label="Médico"
+            :value="consultation.Doctor.Name"
+            truncate
+          />
           <InputText
             label="Data"
-            :value="consultation.Date ? formatDate(consultation.Date) : consultation.Date"
+            :value="
+              consultation.Date
+                ? formatDate(consultation.Date)
+                : consultation.Date
+            "
           />
         </div>
         <InputText label="Paciente" :value="consultation.Patient.Name" />

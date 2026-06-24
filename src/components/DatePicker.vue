@@ -382,9 +382,7 @@ watch(
                       ? 'bg-white text-from'
                       : 'bg-main text-mainText')
                   : 'bg-white/[0.025] ring-white/5 hover:bg-white/10',
-                isMonthDisabled(index)
-                  ? 'opacity-30 cursor-not-allowed'
-                  : '',
+                isMonthDisabled(index) ? 'opacity-30 cursor-not-allowed' : '',
               ]"
             >
               {{ month }}

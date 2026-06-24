@@ -17,9 +17,10 @@ const classes = computed(() => [
 
 <template>
   <Container class="relative">
-    <label class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none">{{
-      label
-    }}</label>
+    <label
+      class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none"
+      >{{ label }}</label
+    >
     <p v-if="html" :class="classes" v-html="value"></p>
     <p v-else :class="classes">{{ value }}</p>
   </Container>

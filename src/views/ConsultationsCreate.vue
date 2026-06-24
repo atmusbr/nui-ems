@@ -51,8 +51,10 @@ const submit = () => {
 };
 
 watch(status, (value) => {
-  if (value === "appointment" && date.value < new Date()) date.value = new Date();
-  if (value !== "appointment" && date.value > new Date()) date.value = new Date();
+  if (value === "appointment" && date.value < new Date())
+    date.value = new Date();
+  if (value !== "appointment" && date.value > new Date())
+    date.value = new Date();
 });
 
 onMounted(() => {

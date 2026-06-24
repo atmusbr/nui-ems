@@ -83,7 +83,9 @@ watch(query, async (value) => {
               </div>
               <div class="p-3 text-left flex-1 truncate">{{ user.Name }}</div>
               <div class="p-3 text-center w-[20%] min-w-[20%] truncate">
-                {{ hasMedicPlan(user) ? formatDate(user.MedicPlan) : "Inativo" }}
+                {{
+                  hasMedicPlan(user) ? formatDate(user.MedicPlan) : "Inativo"
+                }}
               </div>
               <div
                 class="p-3 text-center w-[15%] min-w-[15%] truncate flex items-center justify-center gap-1.5"
