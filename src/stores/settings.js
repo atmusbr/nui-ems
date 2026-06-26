@@ -62,6 +62,8 @@ export const useSettingsStore = defineStore("settings", () => {
     },
     Bank: { View: false, Deposit: false, Withdraw: false, Transfer: false },
     Management: { View: false, Create: false, Edit: false, Dismiss: false },
+    Presets: { View: false, Create: false, Delete: false },
+    Webhooks: { View: false, Edit: false },
   });
 
   const groupData = computed(() => {

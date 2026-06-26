@@ -14,6 +14,8 @@ if (import.meta.env.DEV && isBrowser()) {
   const BACKGROUND_URL = "https://atmusbr.github.io/background-blur.jpg";
   const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
 
+  const now = () => Math.floor(Date.now() / 1000);
+
   // 1) Stub do resource name usado por fetchNui e registerTheme.
   if (typeof window.GetParentResourceName !== "function") {
     window.GetParentResourceName = () => "ems";
@@ -45,8 +47,8 @@ if (import.meta.env.DEV && isBrowser()) {
   const DAY = 86400;
 
   const OPEN_PAYLOAD = {
-    Group: "EMS",
-    Player: { Name: "Dr. Dev Player", Level: 3, Passport: 10001 },
+    Group: "Hospital",
+    Player: { Name: "Dr. Medeiros", Level: 1, Passport: 10001 },
     Permissions: {
       Consultations: { View: true, Create: true, Edit: true, Delete: true },
       Exams: { View: true, Create: true, Edit: true, Delete: true },
@@ -61,6 +63,8 @@ if (import.meta.env.DEV && isBrowser()) {
       },
       Bank: { View: true, Deposit: true, Withdraw: true, Transfer: true },
       Management: { View: true, Create: true, Edit: true, Dismiss: true },
+      Presets: { View: true, Create: true, Delete: true },
+      Webhooks: { View: true, Edit: true },
     },
   };
 
@@ -192,6 +196,8 @@ if (import.meta.env.DEV && isBrowser()) {
         "<p>O protocolo de atendimento foi atualizado. Por favor, leiam o documento fixado no canal de avisos antes de realizar novos atendimentos.</p>",
     },
   ];
+
+  let presetId = 100;
 
   const callbacks = {
     vrp: {
@@ -337,6 +343,74 @@ if (import.meta.env.DEV && isBrowser()) {
       AssignSpecialty: () => true,
       RemoveSpecialty: () => true,
       DestroySpecialty: () => true,
+
+      Presets: () => ({
+        Clothing: {
+          tshirt: { item: 12, texture: 0 },
+          torso: { item: 34, texture: 2 },
+          pants: { item: 24, texture: 1 },
+          shoes: { item: 10, texture: 0 },
+          vest: { item: 8, texture: 0 },
+        },
+        List: [
+          {
+            Id: 1,
+            Name: "Patrulha Padrão",
+            Data: {
+              tshirt: { item: 12, texture: 0 },
+              pants: { item: 24, texture: 1 },
+              shoes: { item: 10, texture: 0 },
+            },
+          },
+          {
+            Id: 2,
+            Name: "Operações Táticas",
+            Data: {
+              torso: { item: 34, texture: 2 },
+              vest: { item: 8, texture: 0 },
+              pants: { item: 24, texture: 3 },
+            },
+          },
+        ],
+      }),
+      CreatePreset: (b) => (console.log("[mock] CreatePreset", b), ++presetId),
+      DestroyPreset: (b) => (console.log("[mock] DestroyPreset", b), true),
+      ApplyPreset: (b) => (console.log("[mock] ApplyPreset", b), true),
+
+      Webhooks: () => ({
+        Chests: [
+          { Id: 1, Label: "Baú Principal", Value: "" },
+          { Id: 2, Label: "Baú de Armas", Value: "" },
+        ],
+        Logs: [
+          {
+            Id: 1,
+            Type: "Store",
+            Player: { Passport: 1042, Name: "Ana Souza" },
+            Amount: 10,
+            Item: "Bandagem",
+            Date: now() - 1800,
+          },
+          {
+            Id: 2,
+            Type: "Take",
+            Player: { Passport: 1077, Name: "Carlos Lima" },
+            Amount: 3,
+            Item: "Rádio",
+            Date: now() - 5400,
+          },
+          {
+            Id: 3,
+            Type: "Store",
+            Player: { Passport: 1103, Name: "Bruna Castro" },
+            Amount: 25,
+            Item: "Água",
+            Date: now() - 9000,
+          },
+        ],
+      }),
+      LoadWebhooks: (b) => (console.log("[mock] LoadWebhooks", b), []),
+      UpdateWebhooks: (b) => (console.log("[mock] UpdateWebhooks", b), ok()),
     },
   };
 

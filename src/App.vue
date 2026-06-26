@@ -21,6 +21,8 @@ import Ranking from "@icons/Ranking.vue";
 import Users from "@icons/Users.vue";
 import Permissions from "@icons/Permissions.vue";
 import Logout from "@icons/Logout.vue";
+import Uniform from "@icons/Uniform.vue";
+import Chest from "@icons/Chest.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -190,12 +192,26 @@ onMounted(() => {
                   title="Especialidades"
                   name="Specialties"
                 />
+                <MenuLink
+                  v-if="settings.permissions.Presets.View"
+                  :icon="Uniform"
+                  title="Uniformes"
+                  name="Presets"
+                />
                 <MenuLink :icon="Ranking" title="Ranking" name="Ranking" />
                 <MenuLink
                   v-if="settings.permissions.Management.View"
                   :icon="Users"
                   title="Membros"
                   name="Members"
+                />
+                <MenuLink
+                  v-if="
+                    settings.permissions.Webhooks.View
+                  "
+                  :icon="Chest"
+                  title="Registros do Baú"
+                  name="Webhooks"
                 />
                 <MenuLink
                   v-if="settings.player.Level === 1"

@@ -18,6 +18,8 @@ import SpecialtiesAssign from "@views/SpecialtiesAssign.vue";
 import Ranking from "@views/Ranking.vue";
 import Members from "@views/Members.vue";
 import Permissions from "@views/Permissions.vue";
+import Webhooks from "@/views/Webhooks.vue";
+import Presets from "@/views/Presets.vue";
 
 const routes = [
   { path: "/", name: "Home", component: Home },
@@ -58,6 +60,8 @@ const routes = [
   { path: "/Ranking", name: "Ranking", component: Ranking },
   { path: "/Members", name: "Members", component: Members },
   { path: "/Permissions", name: "Permissions", component: Permissions },
+  { path: "/Presets", name: "Presets", component: Presets },
+  { path: "/Webhooks", name: "Webhooks", component: Webhooks },
 ];
 
 const router = createRouter({
