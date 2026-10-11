@@ -78,164 +78,102 @@ onMounted(() => {
 
 <template>
   <div class="size-full flex items-center justify-center">
-    <Transition name="zoom">
-      <div v-if="settings.display" class="relative w-[80rem] h-[52rem]">
-        <div
-          :class="[
-            'rounded-[2.25rem] bg-neutral-950 size-full p-7',
-            theme.grayscale ? 'shadow-tablet-grayscale' : 'shadow-tablet',
-          ]"
-        >
+    <Transition name="fade">
+      <div
+        v-if="settings.display"
+        class="pointer-events-none absolute left-0 top-0 z-0 size-full bg-default"
+      >
+        <div class="opacity-50">
           <div
-            class="relative rounded-xl ring-2 ring-white/5 size-full flex flex-col overflow-hidden bg-from"
-          >
-            <div
-              class="absolute z-0 top-0 left-0 size-full pointer-events-none opacity-50"
-            >
-              <div
-                :class="[
-                  'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-                  theme.grayscale
-                    ? 'bg-shadow-circle-grayscale'
-                    : 'bg-shadow-circle',
-                ]"
-              ></div>
-              <div
-                :class="[
-                  'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-                  theme.grayscale
-                    ? 'bg-shadow-circle-grayscale'
-                    : 'bg-shadow-circle',
-                ]"
-              ></div>
-              <div
-                :class="[
-                  'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
-                  theme.grayscale
-                    ? 'bg-shadow-circle-grayscale'
-                    : 'bg-shadow-circle',
-                ]"
-              ></div>
-              <div
-                :class="[
-                  'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
-                  theme.grayscale
-                    ? 'bg-shadow-circle-grayscale'
-                    : 'bg-shadow-circle',
-                ]"
-              ></div>
-            </div>
-            <div class="flex-1 relative overflow-hidden">
-              <router-view v-slot="{ Component }">
-                <Transition name="fade">
-                  <component
-                    :is="Component"
-                    class="p-10 absolute top-0 left-0 w-full h-full flex flex-col items-stretch gap-10"
-                  />
-                </Transition>
-              </router-view>
-            </div>
-            <div
-              :class="[
-                'h-20 min-h-20 max-h-20 flex items-center gap-4 justify-between px-8 border-t',
-                theme.grayscale ? 'border-white/50' : 'border-main/50',
-              ]"
-            >
-              <div class="flex items-center gap-4">
-                <div class="w-12 h-12">
-                  <img
-                    :src="settings.player.Avatar ?? './images/user.svg'"
-                    class="w-full h-full rounded-full object-contain object-center"
-                    @error="avatarError"
-                  />
-                </div>
-                <div class="flex flex-col overflow-hidden">
-                  <p class="text-sm text-white/50">Olá, seja bem-vindo(a)</p>
-                  <p class="font-semibold truncate">{{
-                    settings.player.Name
-                  }}</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-1">
-                <MenuLink :icon="Grid" title="Página Inicial" name="Home" />
-                <MenuLink
-                  v-if="settings.permissions.Consultations.View"
-                  :icon="Stethoscope"
-                  title="Consultas"
-                  name="Consultations"
-                />
-                <MenuLink
-                  v-if="settings.permissions.Exams.View"
-                  :icon="Exam"
-                  title="Exames"
-                  name="Exams"
-                />
-                <MenuLink
-                  :icon="Patient"
-                  title="Ficha do Paciente"
-                  name="Consult"
-                />
-                <MenuLink
-                  :icon="Announcement"
-                  title="Avisos"
-                  name="Announcements"
-                />
-                <MenuLink
-                  v-if="settings.permissions.Bank.View"
-                  :icon="Cash"
-                  title="Banco"
-                  name="Bank"
-                />
-                <MenuLink
-                  v-if="settings.permissions.Specialties.View"
-                  :icon="Specialty"
-                  title="Especialidades"
-                  name="Specialties"
-                />
-                <MenuLink
-                  v-if="settings.permissions.Presets.View"
-                  :icon="Uniform"
-                  title="Uniformes"
-                  name="Presets"
-                />
-                <MenuLink :icon="Ranking" title="Ranking" name="Ranking" />
-                <MenuLink
-                  v-if="settings.permissions.Management.View"
-                  :icon="Users"
-                  title="Membros"
-                  name="Members"
-                />
-                <MenuLink
-                  v-if="
-                    settings.permissions.Webhooks.View
-                  "
-                  :icon="Chest"
-                  title="Registros do Baú"
-                  name="Webhooks"
-                />
-                <MenuLink
-                  v-if="settings.player.Level === 1"
-                  :icon="Permissions"
-                  title="Permissões"
-                  name="Permissions"
-                />
-                <MenuLink
-                  as="button"
-                  :icon="Logout"
-                  title="Sair"
-                  :onClick="settings.close"
-                />
-              </div>
-            </div>
-            <Toasts />
-          </div>
+            :class="[
+              'absolute -top-[34.5rem] -left-[30rem] size-[60rem] opacity-40',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
+          />
+          <div
+            :class="[
+              'absolute -top-[17.5rem] -left-[15.5rem] size-[60rem] opacity-20',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
+          />
+          <div
+            :class="[
+              'absolute -bottom-[15rem] -right-[8.25rem] h-[45rem] w-[46rem] opacity-40',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
+          />
+          <div
+            :class="[
+              'absolute -bottom-[20.5rem] -right-[17.5rem] size-[60rem] opacity-20',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
+          />
         </div>
-        <div
-          class="before:absolute before: before:top-1/2 before:left-4 before:rounded-full before:w-1.5 before:h-1.5 before:-ml-[0.1875rem] before:bg-sensors before:shadow-sensors2 after:absolute after:top-1/2 after:left-3 after:-mt-10 after:bg-white/5 after:rounded-full after:w-2.5 after:h-2.5 after:shadow-sensors"
-        ></div>
-        <div
-          class="before:absolute before:top-12 before:-left-0.5 before:w-0.5 before:h-8 before:bg-black/50 after:absolute after:-top-0.5 after:left-16 after:w-9 after:h-0.5 after:bg-black/50 after:shadow-btn"
-        ></div>
+      </div>
+    </Transition>
+
+    <Transition name="zoom">
+      <div
+        v-if="settings.display"
+        class="relative z-10 flex h-[51rem] w-[87rem] items-stretch gap-10 rounded-2xl bg-from/90 p-10 ring-1 ring-white/10"
+      >
+        <aside class="relative z-10 flex w-64 min-w-64 flex-col gap-4">
+          <div class="flex items-center gap-4">
+            <div :class="['flex size-11 min-w-11 items-center justify-center rounded-lg ring-1', theme.grayscale ? 'bg-white/10 text-white ring-white/20' : 'bg-main/10 text-main ring-main/20']">
+              <Stethoscope class="size-5" />
+            </div>
+            <div>
+              <h1 class="text-lg font-bold leading-4 uppercase">{{ settings.group.Name || 'EMS' }}</h1>
+              <span class="text-xs font-bold leading-4 text-white/40">GESTÃO MÉDICA</span>
+            </div>
+          </div>
+
+          <nav class="flex-1 space-y-1.5 overflow-y-auto scrollbar-hide">
+            <p class="mb-2 px-3 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/30">Visão geral</p>
+            <MenuLink :icon="Grid" title="Página Inicial" name="Home" show-label />
+            <MenuLink v-if="settings.permissions.Consultations.View" :icon="Stethoscope" title="Consultas" name="Consultations" show-label />
+            <MenuLink v-if="settings.permissions.Exams.View" :icon="Exam" title="Exames" name="Exams" show-label />
+            <MenuLink :icon="Patient" title="Ficha do Paciente" name="Consult" show-label />
+            <MenuLink :icon="Announcement" title="Avisos" name="Announcements" show-label />
+
+            <p class="mb-2 mt-6 px-3 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/30">Organização</p>
+            <MenuLink v-if="settings.permissions.Bank.View" :icon="Cash" title="Banco" name="Bank" show-label />
+            <MenuLink v-if="settings.permissions.Specialties.View" :icon="Specialty" title="Especialidades" name="Specialties" show-label />
+            <MenuLink v-if="settings.permissions.Presets.View" :icon="Uniform" title="Uniformes" name="Presets" show-label />
+            <MenuLink :icon="Ranking" title="Ranking" name="Ranking" show-label />
+            <MenuLink v-if="settings.permissions.Management.View" :icon="Users" title="Membros" name="Members" show-label />
+            <MenuLink v-if="settings.permissions.Webhooks.View" :icon="Chest" title="Registros do Baú" name="Webhooks" show-label />
+            <MenuLink v-if="settings.player.Level === 1" :icon="Permissions" title="Permissões" name="Permissions" show-label />
+          </nav>
+
+          <div class="flex items-center gap-3 border-t border-white/10 pt-4">
+            <div class="size-11 shrink-0">
+              <img :src="settings.player.Avatar ?? './images/user.svg'" class="size-full rounded-full object-contain object-center" @error="avatarError" />
+            </div>
+            <div class="min-w-0 flex-1 overflow-hidden">
+              <p class="truncate text-xs text-white/45">Olá, seja bem-vindo(a)</p>
+              <p class="truncate text-sm font-semibold text-white">{{ settings.player.Name }}</p>
+            </div>
+            <MenuLink as="button" :icon="Logout" title="Sair" :onClick="settings.close" />
+          </div>
+        </aside>
+
+        <main class="relative z-10 min-w-0 flex-1 overflow-hidden">
+          <router-view v-slot="{ Component }">
+            <Transition name="fade">
+              <component :is="Component" class="absolute left-0 top-0 flex size-full flex-col items-stretch gap-10 overflow-hidden" />
+            </Transition>
+          </router-view>
+        </main>
+        <Toasts />
       </div>
     </Transition>
   </div>

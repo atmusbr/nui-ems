@@ -37,17 +37,17 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
+  <div class="h-full min-w-0">
     <PageTitle
       :icon="Grid"
       title="Página Inicial"
       description="Veja todas as especialidades criadas na organização, suas funções e os membros que possuem cada uma delas."
     />
     <Loading v-if="loading" text="Buscando os dados..." />
-    <div v-else class="flex-1 flex items-stretch gap-6 overflow-hidden">
+    <div v-else class="flex min-h-0 flex-1 items-stretch gap-6 overflow-hidden">
       <Container
         :class="[
-          'p-4 flex flex-col gap-4',
+          'min-w-0 p-4 flex flex-col gap-4',
           settings.permissions.Consultations.View ||
           settings.permissions.Exams.View
             ? 'w-80'
@@ -80,18 +80,18 @@ onMounted(() => {
           settings.permissions.Consultations.View ||
           settings.permissions.Exams.View
         "
-        class="flex-1 flex flex-col gap-6"
+        class="min-w-0 flex-1 flex flex-col gap-6"
       >
         <Container
           v-if="settings.permissions.Consultations.View"
-          class="flex-1 overflow-hidden p-4 flex flex-col"
+          class="min-w-0 flex-1 overflow-hidden p-4 flex flex-col"
         >
           <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl">Consultas agendadas</h2>
           </div>
           <Empty v-if="consultations.length <= 0" text="Nenhuma consulta." />
           <div v-else class="flex-1 flex flex-col space-y-2 overflow-hidden">
-            <div class="flex items-center w-full text-white/50">
+            <div class="flex min-w-0 items-center w-full text-white/50">
               <div class="p-3 text-left flex-1">Paciente</div>
               <div class="p-3 text-left w-[30%] min-w-[30%]">Médico</div>
               <div class="p-3 text-center w-[25%] min-w-[25%]">Data</div>
@@ -103,7 +103,7 @@ onMounted(() => {
               <div
                 v-for="(item, index) in sortedConsultations"
                 :key="index"
-                class="flex items-center w-full odd:bg-white/5 odd:rounded-md"
+                class="flex min-w-0 items-center w-full odd:bg-white/5 odd:rounded-md"
               >
                 <div class="p-3 text-left flex-1 truncate">
                   #{{ item.Patient.Passport }} - {{ item.Patient.Name }}
@@ -128,14 +128,14 @@ onMounted(() => {
         </Container>
         <Container
           v-if="settings.permissions.Exams.View"
-          class="flex-1 overflow-hidden w-full p-4 flex flex-col"
+          class="min-w-0 flex-1 overflow-hidden w-full p-4 flex flex-col"
         >
           <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl">Exames agendados</h2>
           </div>
           <Empty v-if="exams.length <= 0" text="Nenhum exame." />
           <div v-else class="flex-1 flex flex-col space-y-2 overflow-hidden">
-            <div class="flex items-center w-full text-white/50">
+            <div class="flex min-w-0 items-center w-full text-white/50">
               <div class="p-3 text-left flex-1">Paciente</div>
               <div class="p-3 text-left w-[30%] min-w-[30%]">Médico</div>
               <div class="p-3 text-center w-[25%] min-w-[25%]">Data</div>
@@ -147,7 +147,7 @@ onMounted(() => {
               <div
                 v-for="(item, index) in sortedExams"
                 :key="index"
-                class="flex items-center w-full odd:bg-white/5 odd:rounded-md"
+                class="flex min-w-0 items-center w-full odd:bg-white/5 odd:rounded-md"
               >
                 <div class="p-3 text-left flex-1 truncate">
                   #{{ item.Patient.Passport }} - {{ item.Patient.Name }}

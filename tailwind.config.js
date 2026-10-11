@@ -15,12 +15,15 @@ export default {
           '"Noto Color Emoji"',
         ],
       },
+      // Mantém os tokens de cor compatíveis com a shell do doors.
+      // Os modificadores de opacidade (`bg-from/90`, por exemplo) continuam
+      // funcionando pelo parser loose do Tailwind.
       colors: {
-        main: "rgb(var(--main) / <alpha-value>)",
-        mainText: "rgb(var(--mainText) / <alpha-value>)",
-        mainHover: "rgb(var(--mainHover) / <alpha-value>)",
-        from: "rgb(var(--from) / <alpha-value>)",
-        to: "rgb(var(--to) / <alpha-value>)",
+        main: "rgb(var(--main))",
+        mainText: "rgb(var(--mainText))",
+        mainHover: "rgb(var(--mainHover))",
+        from: "rgb(var(--from))",
+        to: "rgb(var(--to))",
       },
       backgroundImage: {
         // Gradiente diagonal (estilo "cartão").
@@ -30,18 +33,6 @@ export default {
           "radial-gradient(circle, rgb(var(--main)), rgb(var(--main) / 0) 75%)",
         "shadow-circle-grayscale":
           "radial-gradient(circle, rgb(200 200 200), rgb(200 200 200 / 0) 75%)",
-        sensors:
-          "radial-gradient(farthest-corner at 20% 20%, #6074bf 0, transparent 40%), radial-gradient(farthest-corner at 80% 80%, #513785 0, #24555e 20%, transparent 50%)",
-      },
-      boxShadow: {
-        tablet:
-          "inset 0 0 0 0.0625rem rgb(var(--from)), inset 0 0 0.0625rem 0.1875rem rgb(var(--main) / 0.5)",
-        "tablet-grayscale":
-          "inset 0 0 0 0.0625rem rgb(var(--from)), inset 0 0 0.0625rem 0.1875rem rgb(255 255 255 / 0.5)",
-        sensors:
-          "0 3.75rem rgb(255 255 255 / 0.05), 0 4.875rem rgb(255 255 255 / 0.05)",
-        sensors2: "0 0 0.0625rem 0.0625rem rgb(255 255 255 / 0.05)",
-        btn: "2.75rem 0 rgb(0 0 0 / 0.5)",
       },
       keyframes: {
         dash: {
@@ -61,6 +52,13 @@ export default {
         dash: "dash 1.75s ease-in-out infinite",
         progress: "progress var(--timeout, 5s) linear",
         rotate: "rotate 1.5s linear infinite",
+      },
+      // A shell usa anéis e bordas de 1px escaláveis com o zoom da NUI.
+      ringWidth: {
+        1: "0.0625rem",
+      },
+      borderWidth: {
+        DEFAULT: "0.0625rem",
       },
     },
   },
