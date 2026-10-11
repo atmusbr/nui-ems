@@ -21,7 +21,7 @@ const route = useRoute();
     :class="
       as === 'button'
         ? showLabel
-          ? 'group flex h-10 w-full items-center gap-3 rounded-md px-3 text-left text-white/50 transition-colors hover:bg-white/[0.04] hover:text-white'
+          ? 'flex h-10 w-full items-center gap-3 rounded-md px-3 text-left text-white/50 transition-colors hover:bg-white/[0.04] hover:text-white'
           : 'flex items-center justify-center rounded-md p-2 text-white/50 transition-colors hover:bg-white/5 hover:text-white'
         : route.name === name || route.meta?.route === name
           ? theme.grayscale

@@ -126,25 +126,25 @@ onMounted(() => {
         class="relative z-10 flex h-[51rem] w-[87rem] items-stretch gap-10 rounded-2xl bg-from/90 p-10 ring-1 ring-white/10"
       >
         <aside class="relative z-10 flex w-64 min-w-64 flex-col gap-4">
-          <div class="flex items-center gap-4">
+          <div class="flex items-center gap-4 px-1">
             <div :class="['flex size-11 min-w-11 items-center justify-center rounded-lg ring-1', theme.grayscale ? 'bg-white/10 text-white ring-white/20' : 'bg-main/10 text-main ring-main/20']">
               <Stethoscope class="size-5" />
             </div>
-            <div class="flex min-w-0 flex-col justify-center gap-1">
-              <h1 class="text-lg font-bold leading-none uppercase">EMS</h1>
-              <span class="text-xs font-bold leading-none text-white/40">GESTÃO MÉDICA</span>
+            <div class="min-w-0">
+              <p class="truncate text-lg font-bold text-white">EMS</p>
+              <p class="truncate text-xs font-semibold uppercase text-white/35">GESTÃO MÉDICA</p>
             </div>
           </div>
 
           <nav class="flex-1 space-y-1.5 overflow-y-auto scrollbar-hide">
-            <p class="mb-2 px-3 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/30">Visão geral</p>
+            <p class="px-3 pt-2 text-[0.65rem] font-bold uppercase tracking-widest text-white/30">Visão geral</p>
             <MenuLink :icon="Grid" title="Página Inicial" name="Home" show-label />
             <MenuLink v-if="settings.permissions.Consultations.View" :icon="Stethoscope" title="Consultas" name="Consultations" show-label />
             <MenuLink v-if="settings.permissions.Exams.View" :icon="Exam" title="Exames" name="Exams" show-label />
             <MenuLink :icon="Patient" title="Ficha do Paciente" name="Consult" show-label />
             <MenuLink :icon="Announcement" title="Avisos" name="Announcements" show-label />
 
-            <p class="mb-2 mt-6 px-3 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/30">Organização</p>
+            <p class="px-3 pt-4 text-[0.65rem] font-bold uppercase tracking-widest text-white/30">Organização</p>
             <MenuLink v-if="settings.permissions.Bank.View" :icon="Cash" title="Banco" name="Bank" show-label />
             <MenuLink v-if="settings.permissions.Specialties.View" :icon="Specialty" title="Especialidades" name="Specialties" show-label />
             <MenuLink v-if="settings.permissions.Presets.View" :icon="Uniform" title="Uniformes" name="Presets" show-label />
