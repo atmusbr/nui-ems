@@ -241,6 +241,12 @@ const categories = ref([
         description: "Permite demitir membros",
         enabled: false,
       },
+      {
+        name: "Management.RemoveService",
+        label: "Remover de serviço",
+        description: "Permite remover um membro de serviço",
+        enabled: false,
+      },
     ],
   },{
     label: "Registros do Baú",
@@ -351,6 +357,7 @@ const save = () => {
               Create: false,
               Edit: false,
               Dismiss: false,
+              RemoveService: false,
             },
           };
     });

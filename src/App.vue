@@ -130,9 +130,9 @@ onMounted(() => {
             <div :class="['flex size-11 min-w-11 items-center justify-center rounded-lg ring-1', theme.grayscale ? 'bg-white/10 text-white ring-white/20' : 'bg-main/10 text-main ring-main/20']">
               <Stethoscope class="size-5" />
             </div>
-            <div>
-              <h1 class="text-lg font-bold leading-4 uppercase">{{ settings.group.Name || 'EMS' }}</h1>
-              <span class="text-xs font-bold leading-4 text-white/40">GESTÃO MÉDICA</span>
+            <div class="flex min-w-0 flex-col justify-center gap-1">
+              <h1 class="text-lg font-bold leading-none uppercase">EMS</h1>
+              <span class="text-xs font-bold leading-none text-white/40">GESTÃO MÉDICA</span>
             </div>
           </div>
 

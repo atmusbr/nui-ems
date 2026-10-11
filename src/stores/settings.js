@@ -61,7 +61,13 @@ export const useSettingsStore = defineStore("settings", () => {
       Delete: false,
     },
     Bank: { View: false, Deposit: false, Withdraw: false, Transfer: false },
-    Management: { View: false, Create: false, Edit: false, Dismiss: false },
+    Management: {
+      View: false,
+      Create: false,
+      Edit: false,
+      Dismiss: false,
+      RemoveService: false,
+    },
     Presets: { View: false, Create: false, Delete: false },
     Webhooks: { View: false, Edit: false },
   });

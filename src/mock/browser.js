@@ -62,7 +62,13 @@ if (import.meta.env.DEV && isBrowser()) {
         Delete: true,
       },
       Bank: { View: true, Deposit: true, Withdraw: true, Transfer: true },
-      Management: { View: true, Create: true, Edit: true, Dismiss: true },
+      Management: {
+        View: true,
+        Create: true,
+        Edit: true,
+        Dismiss: true,
+        RemoveService: true,
+      },
       Presets: { View: true, Create: true, Delete: true },
       Webhooks: { View: true, Edit: true },
     },
@@ -279,7 +285,13 @@ if (import.meta.env.DEV && isBrowser()) {
           Delete: true,
         },
         Bank: { View: true, Deposit: true, Withdraw: true, Transfer: true },
-        Management: { View: true, Create: true, Edit: true, Dismiss: true },
+        Management: {
+          View: true,
+          Create: true,
+          Edit: true,
+          Dismiss: true,
+          RemoveService: true,
+        },
       }),
 
       SearchUser: (body) => {
@@ -323,6 +335,7 @@ if (import.meta.env.DEV && isBrowser()) {
 
       Invite: () => true,
       Dismiss: () => true,
+      RemoveService: () => true,
       Hierarchy: () => true,
 
       CreateConsultation: () => MOCK_CONSULTATIONS.length + 1,

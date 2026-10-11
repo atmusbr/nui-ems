@@ -28,6 +28,7 @@ const settings = useSettingsStore();
 const loading = ref(true);
 const inviting = ref(false);
 const dismissing = ref(false);
+const serviceLoading = ref(false);
 const selectedPassport = ref(0);
 const members = ref([]);
 const invitePassport = ref("");
@@ -74,6 +75,10 @@ const canDismiss = (passport, hierarchy) =>
   settings.player.Passport != passport &&
   hierarchy > settings.player.Level;
 
+const canRemoveService = (passport) =>
+  settings.permissions.Management.RemoveService &&
+  settings.player.Passport != passport;
+
 const passportInputRef = ref(null);
 const inviteShow = ref(false);
 const openInvite = (show) => {
@@ -112,6 +117,28 @@ const dismiss = () => {
       if (i > -1) members.value.splice(i, 1);
     })
     .finally(() => openDismiss(false));
+};
+
+const serviceShow = ref(false);
+const openService = (show, passport) => {
+  if (show) {
+    serviceLoading.value = false;
+    selectedPassport.value = passport || 0;
+  }
+  serviceShow.value = show;
+};
+const removeService = () => {
+  if (serviceLoading.value || !selectedPassport.value) return;
+  serviceLoading.value = true;
+  fetchNui("RemoveService", { Passport: selectedPassport.value })
+    .then((res) => {
+      if (!res) return;
+      const member = members.value.find(
+        (e) => e.Passport == selectedPassport.value,
+      );
+      if (member) member.Service = false;
+    })
+    .finally(() => openService(false));
 };
 
 const changeHierarchy = (passport, mode) => {
@@ -380,10 +407,31 @@ onMounted(() => {
               class="p-3 text-center w-[17%] min-w-[17%] truncate flex items-center justify-center gap-1.5"
             >
               <ActionButton
-                class="cursor-default"
-                :tooltip="member.Service ? 'Em serviço' : 'Fora de serviço'"
-                :type="member.Service ? 'edit' : 'destroy'"
+                :class="[
+                  member.Service && canRemoveService(member.Passport)
+                    ? 'cursor-pointer'
+                    : 'cursor-default',
+                ]"
+                :tooltip="
+                  !member.Service
+                    ? 'Fora de serviço'
+                    : canRemoveService(member.Passport)
+                      ? 'Remover de serviço'
+                      : 'Em serviço'
+                "
+                :type="
+                  !member.Service
+                    ? 'destroy'
+                    : canRemoveService(member.Passport)
+                      ? 'secondary'
+                      : 'edit'
+                "
                 :icon="Service"
+                @click="
+                  member.Service && canRemoveService(member.Passport)
+                    ? openService(true, member.Passport)
+                    : null
+                "
               />
               <ActionButton
                 tooltip="Promover"
@@ -454,6 +502,23 @@ onMounted(() => {
             ]"
             >{{ selectedMember.Name }}</strong
           >?
+        </p>
+      </div>
+    </Dialog>
+    <Dialog
+      :show="serviceShow && !!selectedMember"
+      @close="openService(false)"
+      @confirm="removeService"
+      title="Remover do serviço"
+      :icon="Service"
+      confirm-text="Sim"
+      :loading="serviceLoading"
+    >
+      <div v-if="selectedMember" class="w-full text-center">
+        <p class="text-white/50">
+          Você tem certeza que deseja remover
+          <strong :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']">{{ selectedMember.Name }}</strong>
+          do serviço?
         </p>
       </div>
     </Dialog>
