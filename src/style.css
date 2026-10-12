@@ -114,10 +114,7 @@ body {
 }
 .fade-down-enter-from,
 .fade-down-leave-to {
-  --tw-translate-y: 0.5rem;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  transform: translateY(0.5rem);
   opacity: 0;
 }
 
@@ -131,11 +128,7 @@ body {
 }
 .zoom-enter-from,
 .zoom-leave-to {
-  --tw-scale-x: 0;
-  --tw-scale-y: 0;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  transform: scale(0);
   opacity: 0;
 }
 
@@ -149,10 +142,7 @@ body {
 }
 .top-center-enter-from,
 .top-center-leave-to {
-  --tw-translate-y: -100%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  transform: translateY(-100%);
   opacity: 0;
 }
 .top-center-leave-active {
