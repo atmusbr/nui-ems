@@ -423,7 +423,7 @@ if (import.meta.env.DEV && isBrowser()) {
         ],
       }),
       LoadWebhooks: (b) => (console.log("[mock] LoadWebhooks", b), []),
-      UpdateWebhooks: (b) => (console.log("[mock] UpdateWebhooks", b), ok()),
+      UpdateWebhooks: (b) => (console.log("[mock] UpdateWebhooks", b), true),
     },
   };
 
